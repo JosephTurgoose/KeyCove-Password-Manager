@@ -1,0 +1,109 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+    <!-- Header with overlay -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="100dp">
+
+        <androidx.appcompat.widget.Toolbar
+            android:id="@+id/topAppBar"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:titleTextAppearance="@style/Toolbar.TitleText"
+            app:title="Saved Passwords"
+            android:minHeight="?attr/actionBarSize"
+            android:background="?attr/colorPrimary"
+            app:titleTextColor="?attr/colorOnPrimary" />
+
+        <ImageButton
+            android:id="@+id/settingsButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/settings_cog"
+            android:background="@drawable/rounded_ripple"            android:contentDescription="Add button"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginRight="80dp" />
+
+        <ImageButton
+            android:id="@+id/addButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:src="@drawable/ic_add"
+            android:background="@drawable/rounded_ripple"            android:contentDescription="Add button"
+            android:layout_gravity="end|center_vertical"
+            android:layout_marginEnd="16dp"
+            android:padding="8dp" />
+
+    </FrameLayout>
+
+
+    <!-- Main Content -->
+    <FrameLayout
+        android:id="@+id/mainContent"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="?attr/colorTertiary"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <TextView
+                android:id="@+id/usageHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Tap to view password details.  Press and hold to drag and reorder passwords."
+                android:textSize="20dp"
+                android:textStyle="italic"
+                android:paddingTop="10dp"
+                android:paddingBottom="0dp"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:visibility="visible"/>
+
+            <EditText
+                android:id="@+id/searchBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="20dp"
+                android:hint="Search by tag"
+                android:textColorHint="#313e50"
+                android:textColor="@color/black"
+                android:padding="12dp"
+                android:inputType="text"
+                android:maxLines="1"
+                android:maxLength="64"
+                android:imeOptions="actionDone"
+                android:background="@drawable/search_bar"
+                android:layout_margin="8dp"/>
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/passwordRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:background="?attr/colorTertiary"
+                android:layout_weight="1"
+                android:contentDescription="List of saved passwords"
+                tools:listitem="@layout/item_password" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- Footer -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:background="?attr/colorPrimary" />
+
+</LinearLayout>
